@@ -32,12 +32,22 @@ La skill recoge tres cosas:
 
 ## Instalación
 
+Con [`skills`](https://www.npmjs.com/package/skills), desde la carpeta del proyecto:
+
+```bash
+npx skills add RubenCiveira/appwrite-skills
+```
+
+Para instalarla en todos tus proyectos, añade `-g`. Para actualizarla después: `npx skills update`.
+
+### A mano
+
 Claude Code busca las skills en `~/.claude/skills/` (para todos tus proyectos) o en `.claude/skills/` dentro de un proyecto. La carpeta de la skill es `appwrite-comportamientos/`, no la raíz de este repositorio.
 
 Para tenerla en todos tus proyectos y actualizarla con `git pull`:
 
 ```bash
-git clone <url-de-este-repositorio> appwrite-skill
+git clone https://github.com/RubenCiveira/appwrite-skills.git appwrite-skill
 ln -s "$PWD/appwrite-skill/appwrite-comportamientos" ~/.claude/skills/appwrite-comportamientos
 ```
 
