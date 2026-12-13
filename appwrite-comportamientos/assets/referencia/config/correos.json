@@ -2,7 +2,7 @@
     "_leeme": [
         "Fragmento de appwrite.config.json: copia cada entrada en la lista del mismo nombre (tables, topics, functions) de tu fichero y borra esta clave _leeme.",
         "Sustituye cada <<RELLENAR: …>>; busca que no quede ninguno: grep -n RELLENAR appwrite.config.json",
-        "Las vars solo se publican con: appwrite push functions --function-id <id> --with-variables",
+        "Publica las vars con: appwrite push functions --function-id <id> --with-variables, y comprueba que han llegado con appwrite functions list-variables --function-id <id>: según la versión de la CLI no se suben. Si faltan, appwrite functions create-variable y vuelve a publicar.",
         "Function send_email (assets/referencia/functions/send-email): cópiala en la carpeta de Functions del proyecto, con su templates/.",
         "Además, en la consola o con la CLI: un proveedor SMTP en Messaging. Sin él, los mensajes quedan en failed sin error en la ejecución.",
         "El evento users.*.update.labels y los scopes users.read y rows.* son del aviso de aceptado: quítalos si no usas el comportamiento de aceptación."

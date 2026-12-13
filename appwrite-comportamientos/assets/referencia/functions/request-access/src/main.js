@@ -26,13 +26,30 @@ export default async ({ req, res, log, error }) => {
     const s = servicios(req);
     const user = await leerUsuario(s, userId);
     if (!user) return res.json({ ok: false, reason: "usuario-no-existe" }, 404);
-    const fila = await leerFila(s, userId);
 
-    const decision = decidirPeticion({
+    const decidir = (fila) => decidirPeticion({
       entrada, user, fila, ahora: new Date(),
       limites: { horas: Number(process.env.REVIEW_COOLDOWN_HOURS || 24), maximo: Number(process.env.REVIEW_MAX_REQUESTS || 5) },
       labelAcceso: process.env.LABEL_ACCESO || "aceptado",
     });
+
+    let fila = await leerFila(s, userId);
+    let decision = decidir(fila);
+    if (decision.accion === "avisar") {
+      try {
+        await guardarFila(s, userId, fila, decision.datos);
+      } catch (err) {
+        // Carrera: el evento de sesión y el botón de la pantalla de espera
+        // llegan a la vez, los dos leen «sin fila» y los dos la crean con el
+        // mismo rowId. La segunda recibe 409. No es un error: la otra ya avisó.
+        // Se relee la fila y se decide otra vez (sesión → ya-solicitado,
+        // directa → limitada).
+        if (err.code !== 409) throw err;
+        fila = await leerFila(s, userId);
+        decision = decidir(fila);
+        if (decision.accion === "avisar") throw err;
+      }
+    }
 
     switch (decision.accion) {
       case "ignorar": return res.json({ ok: true, skipped: decision.motivo });
@@ -41,7 +58,6 @@ export default async ({ req, res, log, error }) => {
       case "limitada": return res.json({ ok: true, status: "pending", rateLimited: true, nextAllowedAt: decision.nextAllowedAt });
     }
 
-    await guardarFila(s, userId, fila, decision.datos);
     await pedirCorreo(s, peticionDeCorreo({
       user, entrada, solicitudes: decision.datos.requestCount,
       topic: obligatoria("ADMIN_TOPIC_ID"), appUrl: obligatoria("APP_URL"),

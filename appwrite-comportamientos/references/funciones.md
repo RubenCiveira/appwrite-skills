@@ -48,4 +48,6 @@ El endpoint y el proyecto sí van en el entorno: `APPWRITE_FUNCTION_API_ENDPOINT
 
 **IDs de fila derivados.** Si una tabla tiene una fila por usuario, usa como `rowId` el userId saneado: `/[^A-Za-z0-9._-]/g → "_"`, cortado a 36 caracteres. Todas las Functions que la toquen tienen que usar la misma regla.
 
+**Carreras al crear una fila derivada.** Dos ejecuciones simultáneas sobre el mismo usuario (un evento y una petición directa, o dos Functions distintas) pueden leer las dos «no hay fila» y crearla las dos con el mismo `rowId`. La segunda recibe **409**. No es un error interno: la otra ya hizo el trabajo. Captura el 409 de `createRow`, relee la fila y vuelve a decidir con ella, o actualízala si solo tenías que apuntar algo.
+
 **SDK.** Fija la versión de `node-appwrite` en todas las Functions del proyecto. Usa los parámetros con objeto (`users.get({ userId })`) si la versión los admite, y no mezcles estilos dentro de una misma Function.

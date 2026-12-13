@@ -65,7 +65,7 @@ Un fragmento de `appwrite.config.json` por comportamiento, más `base-de-datos.j
    grep -n RELLENAR appwrite.config.json
    ```
 
-3. Publica pieza a pieza según [publicar-y-verificar.md](../../references/publicar-y-verificar.md). **Las variables solo suben con `--with-variables`.**
+3. Publica pieza a pieza según [publicar-y-verificar.md](../../references/publicar-y-verificar.md). **Comprueba después que las variables han llegado**: según la versión de la CLI, el `push` puede no subirlas aunque le pases `--with-variables`.
 
    ```bash
    appwrite push tables
@@ -78,4 +78,10 @@ Un fragmento de `appwrite.config.json` por comportamiento, más `base-de-datos.j
    ```bash
    appwrite functions list --json
    appwrite functions list-variables --function-id <id> --json
+   ```
+
+   Si faltan variables, créalas una a una y vuelve a publicar la Function:
+
+   ```bash
+   appwrite functions create-variable --function-id <id> --key <clave> --value <valor>
    ```

@@ -2,7 +2,7 @@
     "_leeme": [
         "Fragmento de appwrite.config.json: copia cada entrada en la lista del mismo nombre (tables, topics, functions) de tu fichero y borra esta clave _leeme.",
         "Sustituye cada <<RELLENAR: …>>; busca que no quede ninguno: grep -n RELLENAR appwrite.config.json",
-        "Las vars solo se publican con: appwrite push functions --function-id <id> --with-variables",
+        "Publica las vars con: appwrite push functions --function-id <id> --with-variables, y comprueba que han llegado con appwrite functions list-variables --function-id <id>: según la versión de la CLI no se suben. Si faltan, appwrite functions create-variable y vuelve a publicar.",
         "Plantilla de tabla privada por usuario: cambia $id, name y las columnas de datos; conserva rowSecurity, el permiso de tabla, userId y su índice.",
         "Los permisos de cada fila los pone el cliente al crearla: read/update/delete para user:<id>.",
         "Añade la tabla a USER_TABLE_IDS de delete_account y a la exportación de datos."

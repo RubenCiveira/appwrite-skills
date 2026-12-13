@@ -91,14 +91,21 @@ async function apuntarAvisoAceptado(s, user, fila) {
     return;
   }
   // Aceptado sin haber pasado por la solicitud (label puesta desde la consola).
-  await s.tables.createRow(obligatoria("DATABASE_ID"), tablaSolicitudes(), idDeFila(user.$id), {
-    ...datos,
-    userId: user.$id,
-    email: user.email,
-    name: user.name || "",
-    requestCount: 0,
-    lastReason: "accepted-notified",
-  }, []);
+  try {
+    await s.tables.createRow(obligatoria("DATABASE_ID"), tablaSolicitudes(), idDeFila(user.$id), {
+      ...datos,
+      userId: user.$id,
+      email: user.email,
+      name: user.name || "",
+      requestCount: 0,
+      lastReason: "accepted-notified",
+    }, []);
+  } catch (err) {
+    // Otra ejecución (request_access) creó la fila entre la lectura y esta
+    // escritura: basta con apuntar el aviso en ella.
+    if (err.code !== 409) throw err;
+    await s.tables.updateRow(obligatoria("DATABASE_ID"), tablaSolicitudes(), idDeFila(user.$id), datos);
+  }
 }
 
 // La clave dinámica (con los scopes de la Function) llega en x-appwrite-key.

@@ -68,6 +68,7 @@ En [`assets/referencia/`](../../assets/referencia/README.md), para adaptar:
 - **Abrir el enlace no puede aceptar.** Los antivirus y los clientes de correo abren los enlaces solos. Aceptar es un POST que se lanza al pulsar el botón.
 - **El evento de labels salta con cualquier cambio de labels** (por ejemplo, al hacer a alguien master). Sin `acceptedNotifiedAt`, el usuario recibiría otro «ya tienes acceso».
 - **Sin el disparador de sesión, las altas con OAuth no avisan a nadie**: el usuario llega directo a «pendiente» y la petición solo sale si pulsa el botón.
+- **El evento de sesión y el botón llegan a la vez.** Las dos ejecuciones leen «sin fila» y las dos la crean: la segunda recibe 409 y, si no se captura, termina en 500. Ante el 409 se relee la fila y se vuelve a decidir: la sesión queda en «ya solicitado» y el botón en «limitada», con un solo correo. Lo mismo vale para el aviso al aceptado, que también puede crear la fila.
 - **El cuerpo del evento no es el usuario.** Tomar `body.$id` da el id del token o de la sesión, `users.get` devuelve 404 y la Function termina en `missing-user` sin avisar.
 - **Dos Functions con el evento de verificación mandan dos correos al administrador.** Si el proyecto ya tenía una, sustitúyela.
 - **El host de `APP_URL` tiene que ser una plataforma Web**, para que valgan la URL de verificación y las llamadas de la página de aceptar.

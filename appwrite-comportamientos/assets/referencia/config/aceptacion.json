@@ -2,7 +2,7 @@
     "_leeme": [
         "Fragmento de appwrite.config.json: copia cada entrada en la lista del mismo nombre (tables, topics, functions) de tu fichero y borra esta clave _leeme.",
         "Sustituye cada <<RELLENAR: …>>; busca que no quede ninguno: grep -n RELLENAR appwrite.config.json",
-        "Las vars solo se publican con: appwrite push functions --function-id <id> --with-variables",
+        "Publica las vars con: appwrite push functions --function-id <id> --with-variables, y comprueba que han llegado con appwrite functions list-variables --function-id <id>: según la versión de la CLI no se suben. Si faltan, appwrite functions create-variable y vuelve a publicar.",
         "Depende de correos.json (send_email con el evento de labels).",
         "Functions request_access y accept_user (assets/referencia/functions/request-access y accept-user).",
         "El topic se crea vacío: suscribe a cada administrador con su target de email (consola, o appwrite messaging create-subscriber).",

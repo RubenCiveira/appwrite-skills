@@ -2,7 +2,7 @@
     "_leeme": [
         "Fragmento de appwrite.config.json: copia cada entrada en la lista del mismo nombre (tables, topics, functions) de tu fichero y borra esta clave _leeme.",
         "Sustituye cada <<RELLENAR: …>>; busca que no quede ninguno: grep -n RELLENAR appwrite.config.json",
-        "Las vars solo se publican con: appwrite push functions --function-id <id> --with-variables",
+        "Publica las vars con: appwrite push functions --function-id <id> --with-variables, y comprueba que han llegado con appwrite functions list-variables --function-id <id>: según la versión de la CLI no se suben. Si faltan, appwrite functions create-variable y vuelve a publicar.",
         "Function delete_account (assets/referencia/functions/delete-account).",
         "USER_TABLE_IDS: toda tabla con columna userId. Cada tabla nueva de datos de usuario se añade aquí y a la exportación de datos del frontend.",
         "ANONYMIZE_COLUMNS: columnas de tablas compartidas (tabla.columna) cuyo valor es el userId; se sustituye por ANONYMIZED_MARKER. Si no hay, borra la variable."
