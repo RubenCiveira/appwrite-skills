@@ -1,0 +1,11 @@
+{
+  "name": "nombre-de-la-funcion",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test src/logica.test.js"
+  },
+  "dependencies": {
+    "node-appwrite": "25.2.0"
+  }
+}

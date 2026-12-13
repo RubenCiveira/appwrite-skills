@@ -1,0 +1,55 @@
+{
+    "_leeme": [
+        "Fragmento de appwrite.config.json: copia cada entrada en la lista del mismo nombre (tables, topics, functions) de tu fichero y borra esta clave _leeme.",
+        "Sustituye cada <<RELLENAR: …>>; busca que no quede ninguno: grep -n RELLENAR appwrite.config.json",
+        "Las vars solo se publican con: appwrite push functions --function-id <id> --with-variables",
+        "Function delete_account (assets/referencia/functions/delete-account).",
+        "USER_TABLE_IDS: toda tabla con columna userId. Cada tabla nueva de datos de usuario se añade aquí y a la exportación de datos del frontend.",
+        "ANONYMIZE_COLUMNS: columnas de tablas compartidas (tabla.columna) cuyo valor es el userId; se sustituye por ANONYMIZED_MARKER. Si no hay, borra la variable."
+    ],
+    "functions": [
+        {
+            "$id": "delete_account",
+            "name": "Delete account",
+            "enabled": true,
+            "logging": true,
+            "runtime": "<<RELLENAR: runtime disponible en tu servidor, p. ej. node-18.0>>",
+            "execute": [
+                "users"
+            ],
+            "scopes": [
+                "users.write",
+                "rows.read",
+                "rows.write"
+            ],
+            "events": [],
+            "schedule": "",
+            "timeout": 30,
+            "entrypoint": "src/main.js",
+            "commands": "npm install",
+            "path": "functions/delete-account",
+            "vars": [
+                {
+                    "key": "DATABASE_ID",
+                    "value": "<<RELLENAR: id de la base de datos (DATABASE_ID)>>"
+                },
+                {
+                    "key": "USER_TABLE_IDS",
+                    "value": "<<RELLENAR: tablas con columna userId, separadas por comas>>"
+                },
+                {
+                    "key": "ANONYMIZE_COLUMNS",
+                    "value": "<<RELLENAR: tabla.columna separadas por comas; si no hay, borra esta variable>>"
+                },
+                {
+                    "key": "ANONYMIZED_MARKER",
+                    "value": "eliminado"
+                },
+                {
+                    "key": "ACCESS_REQUESTS_TABLE_ID",
+                    "value": "access_requests"
+                }
+            ]
+        }
+    ]
+}

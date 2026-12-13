@@ -1,0 +1,56 @@
+{
+    "_leeme": [
+        "Fragmento de appwrite.config.json: copia cada entrada en la lista del mismo nombre (tables, topics, functions) de tu fichero y borra esta clave _leeme.",
+        "Sustituye cada <<RELLENAR: …>>; busca que no quede ninguno: grep -n RELLENAR appwrite.config.json",
+        "Las vars solo se publican con: appwrite push functions --function-id <id> --with-variables",
+        "Function send_email (assets/referencia/functions/send-email): cópiala en la carpeta de Functions del proyecto, con su templates/.",
+        "Además, en la consola o con la CLI: un proveedor SMTP en Messaging. Sin él, los mensajes quedan en failed sin error en la ejecución.",
+        "El evento users.*.update.labels y los scopes users.read y rows.* son del aviso de aceptado: quítalos si no usas el comportamiento de aceptación."
+    ],
+    "functions": [
+        {
+            "$id": "send_email",
+            "name": "Send email",
+            "enabled": true,
+            "logging": true,
+            "runtime": "<<RELLENAR: runtime disponible en tu servidor, p. ej. node-18.0>>",
+            "execute": [],
+            "scopes": [
+                "messages.write",
+                "users.read",
+                "rows.read",
+                "rows.write"
+            ],
+            "events": [
+                "users.*.update.labels"
+            ],
+            "schedule": "",
+            "timeout": 15,
+            "entrypoint": "src/main.js",
+            "commands": "npm install",
+            "path": "functions/send-email",
+            "vars": [
+                {
+                    "key": "DATABASE_ID",
+                    "value": "<<RELLENAR: id de la base de datos (DATABASE_ID)>>"
+                },
+                {
+                    "key": "APP_NAME",
+                    "value": "<<RELLENAR: nombre de la app tal como sale en los correos>>"
+                },
+                {
+                    "key": "APP_URL",
+                    "value": "<<RELLENAR: URL pública de la app, p. ej. https://app.ejemplo.com>>"
+                },
+                {
+                    "key": "ACCESS_REQUESTS_TABLE_ID",
+                    "value": "access_requests"
+                },
+                {
+                    "key": "LABEL_ACCESO",
+                    "value": "<<RELLENAR: label de acceso, p. ej. aceptado>>"
+                }
+            ]
+        }
+    ]
+}

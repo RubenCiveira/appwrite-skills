@@ -1,0 +1,54 @@
+{
+    "_leeme": [
+        "Fragmento de appwrite.config.json: copia cada entrada en la lista del mismo nombre (tables, topics, functions) de tu fichero y borra esta clave _leeme.",
+        "Sustituye cada <<RELLENAR: …>>; busca que no quede ninguno: grep -n RELLENAR appwrite.config.json",
+        "Las vars solo se publican con: appwrite push functions --function-id <id> --with-variables",
+        "Plantilla de tabla privada por usuario: cambia $id, name y las columnas de datos; conserva rowSecurity, el permiso de tabla, userId y su índice.",
+        "Los permisos de cada fila los pone el cliente al crearla: read/update/delete para user:<id>.",
+        "Añade la tabla a USER_TABLE_IDS de delete_account y a la exportación de datos."
+    ],
+    "tables": [
+        {
+            "$id": "<<RELLENAR: id de la tabla>>",
+            "$permissions": [
+                "create(\"label:<<RELLENAR: label de acceso, o users si no hay aceptación>>\")"
+            ],
+            "databaseId": "<<RELLENAR: id de la base de datos (DATABASE_ID)>>",
+            "name": "<<RELLENAR: nombre legible>>",
+            "enabled": true,
+            "rowSecurity": true,
+            "columns": [
+                {
+                    "key": "userId",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 64,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "<<RELLENAR: columna de datos>>",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 255,
+                    "default": null,
+                    "encrypt": false
+                }
+            ],
+            "indexes": [
+                {
+                    "key": "userId_idx",
+                    "type": "key",
+                    "columns": [
+                        "userId"
+                    ],
+                    "orders": [
+                        "ASC"
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "referencia-frontend-react",
+  "private": true,
+  "type": "module",
+  "description": "Referencia para adaptar dentro de una app React; no es un paquete que se instale por separado.",
+  "scripts": {
+    "test": "node --test acceso.test.js"
+  },
+  "peerDependencies": {
+    "appwrite": ">=18",
+    "react": ">=18"
+  }
+}

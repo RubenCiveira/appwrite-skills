@@ -1,0 +1,73 @@
+{
+    "_leeme": [
+        "Fragmento de appwrite.config.json: copia cada entrada en la lista del mismo nombre (tables, topics, functions) de tu fichero y borra esta clave _leeme.",
+        "Sustituye cada <<RELLENAR: …>>; busca que no quede ninguno: grep -n RELLENAR appwrite.config.json",
+        "Las vars solo se publican con: appwrite push functions --function-id <id> --with-variables",
+        "Plantilla de tabla arbitrada y de su Function. La tabla no da escritura a nadie: solo escribe la Function.",
+        "La Function parte de assets/funcion-esqueleto: un switch de acciones en main.js y las reglas puras en su propio módulo.",
+        "Si la lectura es por participante y no para todos los aceptados, pon rowSecurity: true, deja $permissions vacío y que la Function ponga read en cada fila.",
+        "Las columnas con el userId de cada participante van a ANONYMIZE_COLUMNS de delete_account."
+    ],
+    "tables": [
+        {
+            "$id": "<<RELLENAR: id de la tabla>>",
+            "$permissions": [
+                "read(\"label:<<RELLENAR: label de acceso>>\")"
+            ],
+            "databaseId": "<<RELLENAR: id de la base de datos (DATABASE_ID)>>",
+            "name": "<<RELLENAR: nombre legible>>",
+            "enabled": true,
+            "rowSecurity": false,
+            "columns": [
+                {
+                    "key": "<<RELLENAR: columna con el userId de un participante>>",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 64,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "estado",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 32,
+                    "default": null,
+                    "encrypt": false
+                }
+            ],
+            "indexes": []
+        }
+    ],
+    "functions": [
+        {
+            "$id": "<<RELLENAR: id de la Function, p. ej. partidas>>",
+            "name": "<<RELLENAR: nombre legible>>",
+            "enabled": true,
+            "logging": true,
+            "runtime": "<<RELLENAR: runtime disponible en tu servidor, p. ej. node-18.0>>",
+            "execute": [
+                "label:<<RELLENAR: label de acceso>>"
+            ],
+            "scopes": [
+                "users.read",
+                "rows.read",
+                "rows.write"
+            ],
+            "events": [],
+            "schedule": "",
+            "timeout": 15,
+            "entrypoint": "src/main.js",
+            "commands": "npm install",
+            "path": "functions/<<RELLENAR: carpeta>>",
+            "vars": [
+                {
+                    "key": "DATABASE_ID",
+                    "value": "<<RELLENAR: id de la base de datos (DATABASE_ID)>>"
+                }
+            ]
+        }
+    ]
+}

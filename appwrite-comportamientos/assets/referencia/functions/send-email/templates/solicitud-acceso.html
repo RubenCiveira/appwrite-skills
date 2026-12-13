@@ -1,0 +1,16 @@
+---
+asunto: {{app}}: {{nombre}} solicita acceso
+---
+<div style="font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.5; color: #1d1d1b; max-width: 560px;">
+  <p>Un usuario con el correo verificado solicita acceso a {{app}}: {{motivo}}.</p>
+  <table style="border-collapse: collapse; margin: 12px 0;">
+    <tr><td style="padding: 2px 12px 2px 0; color: #6b6b66;">Nombre</td><td>{{nombre}}</td></tr>
+    <tr><td style="padding: 2px 12px 2px 0; color: #6b6b66;">Email</td><td>{{email}}</td></tr>
+    <tr><td style="padding: 2px 12px 2px 0; color: #6b6b66;">User ID</td><td>{{userId}}</td></tr>
+    <tr><td style="padding: 2px 12px 2px 0; color: #6b6b66;">Solicitudes</td><td>{{solicitudes}}</td></tr>
+  </table>
+  <p>
+    <a href="{{enlace}}" style="display: inline-block; padding: 10px 18px; background: #1d1d1b; color: #ffffff; text-decoration: none; border-radius: 4px;">Revisar y aceptar</a>
+  </p>
+  <p style="color: #6b6b66; font-size: 13px;">Abre el enlace con tu sesión de administrador. Abrir el enlace no acepta a nadie: se acepta con el botón de la página. También puedes añadir la label de acceso al usuario desde la consola de Appwrite.</p>
+</div>

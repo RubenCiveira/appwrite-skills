@@ -1,0 +1,214 @@
+{
+    "_leeme": [
+        "Fragmento de appwrite.config.json: copia cada entrada en la lista del mismo nombre (tables, topics, functions) de tu fichero y borra esta clave _leeme.",
+        "Sustituye cada <<RELLENAR: …>>; busca que no quede ninguno: grep -n RELLENAR appwrite.config.json",
+        "Las vars solo se publican con: appwrite push functions --function-id <id> --with-variables",
+        "Depende de correos.json (send_email con el evento de labels).",
+        "Functions request_access y accept_user (assets/referencia/functions/request-access y accept-user).",
+        "El topic se crea vacío: suscribe a cada administrador con su target de email (consola, o appwrite messaging create-subscriber).",
+        "La label de administrador se pone a mano: appwrite users update-labels (conservando las que ya tenga).",
+        "Quita users.*.sessions.*.create de request_access si el proyecto no tiene OAuth."
+    ],
+    "tables": [
+        {
+            "$id": "access_requests",
+            "$permissions": [],
+            "databaseId": "<<RELLENAR: id de la base de datos (DATABASE_ID)>>",
+            "name": "Access Requests",
+            "enabled": true,
+            "rowSecurity": false,
+            "columns": [
+                {
+                    "key": "userId",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 64,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "email",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 320,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "name",
+                    "type": "string",
+                    "required": false,
+                    "array": false,
+                    "size": 160,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "status",
+                    "type": "string",
+                    "required": true,
+                    "array": false,
+                    "size": 32,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "requestCount",
+                    "type": "integer",
+                    "required": true,
+                    "array": false,
+                    "min": 0,
+                    "max": 100,
+                    "default": null
+                },
+                {
+                    "key": "lastRequestedAt",
+                    "type": "datetime",
+                    "required": false,
+                    "array": false,
+                    "format": "",
+                    "default": null
+                },
+                {
+                    "key": "lastReason",
+                    "type": "string",
+                    "required": false,
+                    "array": false,
+                    "size": 80,
+                    "default": null,
+                    "encrypt": false
+                },
+                {
+                    "key": "acceptedNotifiedAt",
+                    "type": "datetime",
+                    "required": false,
+                    "array": false,
+                    "format": "",
+                    "default": null
+                }
+            ],
+            "indexes": [
+                {
+                    "key": "userId_unique",
+                    "type": "unique",
+                    "columns": [
+                        "userId"
+                    ],
+                    "orders": [
+                        "ASC"
+                    ]
+                }
+            ]
+        }
+    ],
+    "topics": [
+        {
+            "$id": "<<RELLENAR: id del topic de administradores, p. ej. admin_user_review>>",
+            "name": "Administradores: solicitudes de acceso",
+            "subscribe": []
+        }
+    ],
+    "functions": [
+        {
+            "$id": "request_access",
+            "name": "Request access",
+            "enabled": true,
+            "logging": true,
+            "runtime": "<<RELLENAR: runtime disponible en tu servidor, p. ej. node-18.0>>",
+            "execute": [
+                "users"
+            ],
+            "scopes": [
+                "users.read",
+                "rows.read",
+                "rows.write",
+                "execution.write"
+            ],
+            "events": [
+                "users.*.verification.*.update",
+                "users.*.sessions.*.create"
+            ],
+            "schedule": "",
+            "timeout": 15,
+            "entrypoint": "src/main.js",
+            "commands": "npm install",
+            "path": "functions/request-access",
+            "vars": [
+                {
+                    "key": "DATABASE_ID",
+                    "value": "<<RELLENAR: id de la base de datos (DATABASE_ID)>>"
+                },
+                {
+                    "key": "APP_URL",
+                    "value": "<<RELLENAR: URL pública de la app; el enlace es APP_URL/#aceptar=<userId>>>"
+                },
+                {
+                    "key": "ADMIN_TOPIC_ID",
+                    "value": "<<RELLENAR: el mismo id del topic de arriba>>"
+                },
+                {
+                    "key": "ACCESS_REQUESTS_TABLE_ID",
+                    "value": "access_requests"
+                },
+                {
+                    "key": "LABEL_ACCESO",
+                    "value": "<<RELLENAR: label de acceso, p. ej. aceptado>>"
+                },
+                {
+                    "key": "SEND_EMAIL_FUNCTION_ID",
+                    "value": "send_email"
+                },
+                {
+                    "key": "REVIEW_COOLDOWN_HOURS",
+                    "value": "24"
+                },
+                {
+                    "key": "REVIEW_MAX_REQUESTS",
+                    "value": "5"
+                }
+            ]
+        },
+        {
+            "$id": "accept_user",
+            "name": "Accept user",
+            "enabled": true,
+            "logging": true,
+            "runtime": "<<RELLENAR: runtime disponible en tu servidor, p. ej. node-18.0>>",
+            "execute": [
+                "label:<<RELLENAR: label de administrador, p. ej. admin>>"
+            ],
+            "scopes": [
+                "users.read",
+                "users.write",
+                "rows.read",
+                "rows.write"
+            ],
+            "events": [],
+            "schedule": "",
+            "timeout": 15,
+            "entrypoint": "src/main.js",
+            "commands": "npm install",
+            "path": "functions/accept-user",
+            "vars": [
+                {
+                    "key": "DATABASE_ID",
+                    "value": "<<RELLENAR: id de la base de datos (DATABASE_ID)>>"
+                },
+                {
+                    "key": "ACCESS_REQUESTS_TABLE_ID",
+                    "value": "access_requests"
+                },
+                {
+                    "key": "LABEL_ACCESO",
+                    "value": "<<RELLENAR: label de acceso, p. ej. aceptado>>"
+                },
+                {
+                    "key": "LABEL_ADMIN",
+                    "value": "<<RELLENAR: la misma label de administrador de execute>>"
+                }
+            ]
+        }
+    ]
+}
